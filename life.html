@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#07170f"><title>影时间 · Kanocycle</title><link rel="stylesheet" href="styles.css"><script src="content.js" defer></script><script src="site.js" defer></script></head>
+<body class="life"><a class="skip" href="#main">跳至正文</a><div class="page">
+<header><a class="brand" href="life.html" data-content="handle">Kanocycle</a><a class="return-link" href="./">RETURN TO DAYLIGHT</a><div class="moon-switch moon-widget" role="img" aria-label="当前月相"><svg class="moon" viewBox="-1.1 -1.1 2.2 2.2" width="46" height="46" aria-hidden="true"><circle r="1" fill="#163020"/><path class="moon-lit" fill="#f3fbff"/><circle r="1" fill="none" stroke="#b7fa63" stroke-width=".035"/></svg><span class="moon-meta" aria-hidden="true"><span class="moon-name">MOON PHASE</span><span class="moon-detail">计算中</span><span class="moon-countdown">距满月计算中</span></span></div></header>
+<main id="main"><section class="hero">
+<div class="hero-copy"><p class="eyebrow">BETWEEN ONE DAY AND THE NEXT</p><h1>影时间<small>THE DARK HOUR</small></h1><p class="lead" data-content="lifeHeadline"></p><p class="intro" data-content="lifeIntro"></p><a class="cta" href="#personal">探索这个角落</a></div>
+<section class="arcana-panel" aria-labelledby="arcana-heading">
+<div class="arcana-heading"><h2 id="arcana-heading">DAILY ARCANA</h2><time id="arcana-date"></time></div>
+<button class="arcana-card" id="arcana-draw" type="button" aria-label="抽取今日大阿尔卡纳" aria-describedby="arcana-status">
+<span class="card-flipper">
+<span class="card-face card-back" aria-hidden="true"><span class="card-edge"></span><span class="card-topline">THE DARK HOUR</span><svg class="card-sigil" viewBox="0 0 160 200" fill="none" stroke="currentColor"><path d="M80 10 150 100 80 190 10 100Z"/><path d="M80 35 128 100 80 165 32 100Z"/><circle cx="80" cy="100" r="36"/><path d="M80 52v96M32 100h96M54 74l52 52M54 126l52-52"/><circle cx="80" cy="100" r="11"/></svg><span class="card-back-title">ARCANA</span><span class="card-bottomline">触碰牌面 · 揭晓今日之牌</span></span>
+<span class="card-face card-front" aria-hidden="true"><span class="card-edge"></span><span class="card-topline" id="arcana-number"></span><svg class="card-sigil" viewBox="0 0 160 200" fill="none" stroke="currentColor"><path d="M80 10 150 100 80 190 10 100Z"/><circle cx="80" cy="100" r="45"/><path id="arcana-symbol"/><circle cx="80" cy="100" r="5"/></svg><span class="card-name" id="arcana-name"></span><span class="card-bottomline" id="arcana-english"></span></span>
+</span></button>
+<div class="arcana-result" id="arcana-status" role="status" aria-live="polite" aria-atomic="true"><p class="arcana-prompt">每天一张，给今天一个思考的起点。</p></div>
+<p class="arcana-note" id="arcana-note">22 张大阿尔卡纳 · 每日一抽 · 含正逆位</p>
+<noscript><p>启用 JavaScript 后即可抽取今日之牌。</p></noscript>
+</section>
+<div class="hero-bottom"><span>PERSONAL SPACE</span><span>00 : 00</span></div>
+</section>
+<section class="section" id="personal"><h2>OFF DUTY<span>日常</span></h2><div><h3 data-content="lifeTitle"></h3><p data-content="lifeBody"></p></div></section></main>
+<footer><span>© <span data-content="handle">Kanocycle</span></span><span>THE DARK HOUR</span><a class="return-link" href="./">回到白昼</a></footer>
+</div></body></html>

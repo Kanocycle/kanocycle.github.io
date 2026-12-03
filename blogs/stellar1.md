@@ -1,21 +1,3 @@
-<style>
-    body {
-      font-family: "Helvetica Neue", sans-serif;
-      
-      margin: 0 auto;
-      padding: 20px;
-      background-color: #f8f9fa;
-      color: #333;
-      text-align: center;
-      background-image: url('../assets/blog-backgrounds/stellar1.png');
-    background-size: cover;       /* 让背景图片铺满全屏 */
-    background-position: center;  /* 图片居中 */
-    background-repeat: no-repeat; /* 不重复 */
-    background-attachment: fixed; /* 滚动时背景固定 */
-    }
-</style>
-<body>
-
 # 宝宝椅恒星物理
 
 写这篇md主要是想总结一下这学期上的Stellar Astrophysics，由于Stefan Jordan老爷爷上课基本全靠念稿实在撑不住只能靠自己学了……
@@ -80,7 +62,3 @@ $$\frac{\partial P}{\partial m} = -\frac{Gm}{4\pi r^2}$$
 利用现有的条件，我们已经获得了两个基本方程（将$m$作为独立变量）
 $$\frac{\partial r}{\partial m} = \frac{1}{4\pi r^2\rho},\ \frac{\partial P}{\partial m} = -\frac{Gm}{4\pi r^2}$$
 将$m$作为自变量的好处是，作为恒星的基本参数可以通过观测和质光关系定出大致准确的值（这是我编的），不过总之我们就有了三个未知数$r,P,\rho$。不过很不巧的是我们只有两个微分方程，为了解出它们我们至少还需要这三者间的另一个方程，比如密度$\rho$是关于压强$P$的函数。不过一般没办法找到这样的方程
-
-
-
-</body>
