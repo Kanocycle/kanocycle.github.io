@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Dark Hour journal placeholder banner">
+  <rect width="1200" height="520" fill="#07170f"/>
+  <polygon points="720,0 1200,0 1200,520 480,520" fill="#103321"/>
+  <circle cx="920" cy="180" r="88" fill="#163d28" stroke="#b7fa63" stroke-width="3"/>
+  <path d="M920,92 A88,88 0 0,1 920,268 A54,88 0 0,0 920,92 Z" fill="#e8ffda"/>
+  <line x1="64" y1="392" x2="540" y2="392" stroke="#b7fa63" stroke-width="2" opacity="0.6"/>
+  <text x="64" y="446" fill="#b7fa63" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="22" font-weight="800" letter-spacing="6">DARK HOUR // 00:00 LOG</text>
+</svg>

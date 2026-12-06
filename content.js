@@ -7,9 +7,12 @@ window.SITE_CONTENT = {
   headline: "Exploring the dynamics of stars and stellar systems.",
   intro: "Master’s student in astrophysics at Heidelberg University, with interests in stellar and galactic dynamics, star clusters, and star formation.",
   about: "I study how stars move, interact, and form larger systems. I began my studies at Heidelberg University in April 2025.",
-  email: "zijun.wang@stud.uni-heidelberg.de",
+  email: "zijunwang.astro@gmail.com",
+  universityEmail: "zijun.wang@stud.uni-heidelberg.de",
   github: "https://github.com/Kanocycle",
   location: "Heidelberg, Germany",
+  // 可选：追加自定义节假日（支持 "MM-DD" 或 "YYYY-MM-DD"），默认已内置德国海德堡（巴符州）法定节假日。
+  customHolidays: [],
   // 可以增加或删除整个 { title, description } 项目。
   research: [
     { title: "Stellar & galactic dynamics", description: "The motion of stars and the gravitational systems they inhabit." },

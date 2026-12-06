@@ -5,34 +5,41 @@
 <meta name="description" content="Zijun Wang — astrophysics, stellar and galactic dynamics, star clusters, and star formation.">
 <meta name="theme-color" content="#0646ed">
 <title>Zijun Wang · Astrophysics</title><link rel="stylesheet" href="styles.css">
-<script src="content.js" defer></script><script src="site.js" defer></script>
+<script src="content.js" defer></script><script src="posts.js" defer></script><script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="page">
-<header><a class="brand" href="./">ZW<span>.</span></a><nav aria-label="Main navigation"><a href="#about">ABOUT</a><a href="#research">RESEARCH</a><a href="#contact">CONTACT</a></nav><a class="moon-switch" href="life.html" aria-label="Enter the Dark Hour" title="Enter the Dark Hour"><svg class="moon" viewBox="-1.1 -1.1 2.2 2.2" width="46" height="46" aria-hidden="true"><circle r="1" fill="#10245a"/><path class="moon-lit" fill="#f3fbff"/><circle r="1" fill="none" stroke="#90dfff" stroke-width=".035"/></svg><span class="moon-meta"><span class="moon-name">MOON PHASE</span><span class="moon-detail">Enter the Dark Hour</span><span class="moon-countdown">距满月计算中</span></span></a></header>
+<header><a class="brand" href="./">ZW<span>.</span></a><nav aria-label="Main navigation"><a href="#blog">BLOG</a><a href="#research">RESEARCH</a><a href="#contact">CONTACT</a><a href="#guestbook">GUESTBOOK</a></nav><a class="p3-hud moon-switch" href="life.html" aria-label="Enter the Dark Hour" title="Enter the Dark Hour"><span class="hud-watermark" aria-hidden="true">WEEKDAY</span><span class="hud-date"><span class="hud-md">--/--</span><span class="hud-dow">-</span></span><span class="hud-limit"><span class="hud-limit-label">LIMIT</span><span class="hud-limit-days">--</span></span><svg class="moon" viewBox="-1.1 -1.1 2.2 2.2" width="44" height="44" aria-hidden="true"><circle r="1" fill="#0d1e4a"/><path class="moon-lit" fill="#ffe047"/><circle class="moon-ring" r="1" fill="none" stroke="#ffe047" stroke-width=".045"/></svg></a></header>
 <main id="main">
 <section class="hero">
 <div class="hero-copy"><p class="eyebrow" data-content="eyebrow">ASTROPHYSICS / HEIDELBERG</p>
 <h1><span data-content="name">Zijun Wang</span><small lang="zh-CN" data-content="chineseName">汪子骏</small></h1>
 <p class="lead" data-content="headline">Exploring the dynamics of stars and stellar systems.</p>
-<p class="intro" data-content="intro"></p><a class="cta" data-email href="mailto:zijun.wang@stud.uni-heidelberg.de">GET IN TOUCH</a></div>
+<p class="intro" data-content="intro"></p><a class="cta" data-email href="mailto:zijunwang.astro@gmail.com">GET IN TOUCH</a></div>
 <div class="hero-art simulation-art"><div class="simulation"><canvas id="few-body" role="img" aria-label="Numerically integrated equal-mass three-body figure-eight orbit, with trails">Three equal-mass stars moving under mutual Newtonian gravity.</canvas><div class="simulation-toolbar"><span>THREE-BODY / FIGURE EIGHT</span><button id="simulation-toggle" type="button" aria-pressed="false">PAUSE</button></div></div><div class="art-type" aria-hidden="true">STELLAR<br>DYNAMICS</div><div class="art-caption">GRAVITY / MOTION / EVOLUTION</div></div>
 <div class="hero-bottom"><span>ACADEMIC PROFILE</span><span>THE WORLD IN MOTION.</span></div>
 </section>
-<section class="section" id="about"><h2>ABOUT<span>知る</span></h2><div><p data-content="about"></p></div></section>
-<section class="section" id="research"><h2>RESEARCH<span>探究</span></h2><div class="interests" id="interests"></div></section>
-<section class="research-project" id="selected-work" aria-labelledby="project-title">
-<div class="project-heading"><div><p class="project-kicker">CURRENT WORK / STELLAR STREAMS</p><h2 id="project-title">The making of Meingast 1</h2></div><span class="project-status">WORK IN PROGRESS</span></div>
-<p class="project-intro">Can rapid early expansion of a stellar cluster produce a stream like Meingast 1? I combine Gaia-based velocity-field reconstruction with forward N-body modelling to explore its dynamical origin.</p>
-<div class="research-gallery">
-<figure class="research-figure featured"><a href="assets/research/meingast-models.png" target="_blank" rel="noopener" aria-label="Open full-size forward-model comparison"><img src="assets/research/meingast-models.png" width="2200" height="1010" loading="lazy" decoding="async" alt="Five forward models overlaid on 439 observed Meingast 1 sources in XY and XZ, comparing extended initial clusters and the lowest-score model."></a><figcaption><h3>From initial conditions to stream morphology</h3><p>Forward models compared with 439 observed sources. The first four columns show extended initial clusters evolved for 120 Myr; the last shows the lowest-scoring model in the current corrected comparison.</p></figcaption></figure>
-<figure class="research-figure"><a href="assets/research/meingast-velocity.png" target="_blank" rel="noopener" aria-label="Open full-size velocity-field reconstruction"><img src="assets/research/meingast-velocity.png" width="1800" height="1175" loading="lazy" decoding="async" alt="XY and XZ maps comparing residual velocities of 256 Gaia DR2 stars with KNN and polynomial reconstructions at 1165 positions."></a><figcaption><h3>Reconstructing the velocity field</h3><p>Gaia DR2 residual velocities alongside KNN and polynomial reconstructions, evaluated at the same 1,165 positions in the expanded sample.</p></figcaption></figure>
-<figure class="research-figure"><a href="assets/research/meingast-parameters.png" target="_blank" rel="noopener" aria-label="Open full-size parameter-space exploration"><img src="assets/research/meingast-parameters.png" width="1800" height="1117" loading="lazy" decoding="async" alt="Parameter-space distributions for 480 historical chain models and all 675 saved models, coloured by corrected squared MMD."></a><figcaption><h3>Exploring a library of initial conditions</h3><p>Coverage in age, initial half-mass radius and velocity scaling, coloured by corrected MMD². These panels describe the existing model library, not a posterior distribution.</p></figcaption></figure>
-</div>
-<p class="project-footnote">Selected figures from my ongoing Meingast 1 project. Analysis and model-library coverage are being updated. Click any figure to open the full-size image.</p>
-</section>
-<section class="section" id="contact"><h2>CONTACT<span>繋がる</span></h2><div><p>For research conversations and academic enquiries.</p><a class="email" data-email data-content="email" href="mailto:zijun.wang@stud.uni-heidelberg.de"></a><p class="github"><a data-github href="https://github.com/Kanocycle">GitHub / <span data-content="handle"></span></a></p></div></section>
+<section class="section band-a" id="blog"><h2>BLOG<span>記録</span></h2><div class="blog-list" data-blog-list="academic" data-blog-limit="3"></div></section>
+<section class="section band-b" id="research"><h2>RESEARCH<span>探究</span></h2><div class="interests" id="interests"></div></section>
+<section class="section band-a" id="contact"><h2>CONTACT<span>繋がる</span></h2><div class="contact-list"><p>For research conversations and academic enquiries.</p><div class="contact-emails"><p class="email-item"><span class="email-label">PRIMARY</span><a class="email" data-email data-content="email" href="mailto:zijunwang.astro@gmail.com"></a></p><p class="email-item"><span class="email-label">UNIVERSITY</span><a class="email email-secondary" data-university-email data-content="universityEmail" href="mailto:zijun.wang@stud.uni-heidelberg.de"></a></p></div><p class="github"><a data-github href="https://github.com/Kanocycle">GitHub / <span data-content="handle"></span></a></p></div></section>
+<section class="section band-b" id="guestbook"><h2>GUESTBOOK<span>留言</span></h2><div class="giscus-wrap"><p class="guestbook-note">Leave a note via GitHub Discussions.</p><div class="giscus"></div><noscript><p>Enable JavaScript to load comments, or visit <a href="https://github.com/Kanocycle/kanocycle.github.io/discussions" target="_blank" rel="noopener">GitHub Discussions</a>.</p></noscript></div></section>
 </main>
-<footer><span>© <span data-content="name">Zijun Wang</span></span><span data-content="location"></span></footer>
-</div></body></html>
+<footer class="band-a"><span>© <span data-content="name">Zijun Wang</span></span><span data-content="location"></span></footer>
+</div>
+<script src="https://giscus.app/client.js"
+        data-repo="Kanocycle/kanocycle.github.io"
+        data-repo-id="R_kgDOK3p_gA"
+        data-category="General"
+        data-category-id="DIC_kwDOK3p_gM4CqRkb"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="bottom"
+        data-theme="noborder_light"
+        data-lang="zh-CN"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script></body></html>

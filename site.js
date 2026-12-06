@@ -14,6 +14,59 @@ function fullMoonCountdown(date, nextFullMoon) {
   const minutes = Math.max(0, Math.ceil((nextFullMoon - date) / 60000));
   return "距满月 ≈ " + Math.floor(minutes / 1440) + "天 " + Math.floor(minutes % 1440 / 60) + "时 " + minutes % 60 + "分";
 }
+function fullMoonLimit(date, moon) {
+  if (Math.abs(moon.phase - 0.5) < 0.017) return "FULL";
+  return String(Math.max(1, Math.ceil((moon.nextFullMoon - date) / 86400000)));
+}
+// Anonymous Gregorian algorithm for Easter Sunday (local date).
+function easterSunday(year) {
+  const a = year % 19;
+  const b = Math.floor(year / 100);
+  const c = year % 100;
+  const d = Math.floor(b / 4);
+  const e = b % 4;
+  const f = Math.floor((b + 8) / 25);
+  const g = Math.floor((b - f + 1) / 3);
+  const h = (19 * a + b - d - g + 15) % 30;
+  const i = Math.floor(c / 4);
+  const k = c % 4;
+  const l = (32 + 2 * e + 2 * i - h - k) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const month = Math.floor((h + l - 7 * m + 114) / 31);
+  const day = ((h + l - 7 * m + 114) % 31) + 1;
+  return new Date(year, month - 1, day);
+}
+function addDays(date, offset) {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + offset);
+}
+function isHeidelbergHoliday(date = new Date(), customHolidays = []) {
+  const y = date.getFullYear();
+  const mmdd = String(date.getMonth() + 1).padStart(2, "0") + "-" + String(date.getDate()).padStart(2, "0");
+  const ymd = y + "-" + mmdd;
+  // Baden-Württemberg (Heidelberg) fixed statutory holidays.
+  const fixed = new Set(["01-01", "01-06", "05-01", "10-03", "11-01", "12-25", "12-26"]);
+  if (fixed.has(mmdd)) return true;
+  // Baden-Württemberg Easter-dependent holidays: Karfreitag, Ostermontag, Christi Himmelfahrt, Pfingstmontag, Fronleichnam.
+  const easter = easterSunday(y);
+  const movableOffsets = [-2, 1, 39, 50, 60];
+  for (const offset of movableOffsets) {
+    if (localDateKey(addDays(easter, offset)) === ymd) return true;
+  }
+  if (Array.isArray(customHolidays) && (customHolidays.includes(mmdd) || customHolidays.includes(ymd))) return true;
+  return false;
+}
+function dayStatus(date = new Date(), customHolidays = []) {
+  if (isHeidelbergHoliday(date, customHolidays)) return "HOLIDAY";
+  const dow = date.getDay();
+  return dow === 0 || dow === 6 ? "WEEKEND" : "WEEKDAY";
+}
+function formatHudDate(date = new Date()) {
+  const kanji = ["日", "月", "火", "水", "木", "金", "土"];
+  return {
+    md: (date.getMonth() + 1) + "/" + date.getDate(),
+    dow: kanji[date.getDay()]
+  };
+}
 function moonPath(phase) {
   const points = [];
   const waxing = phase < 0.5;
@@ -272,28 +325,109 @@ function startDailyArcana(button) {
   }, 30000);
   restore();
 }
+function selectRecentPosts(posts, category, limit = 3) {
+  if (!Array.isArray(posts)) return [];
+  return posts
+    .filter(post => !category || post.category === category)
+    .slice()
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
+    .slice(0, limit);
+}
+function renderBlogPreview(container, posts, category, limit = 3) {
+  const list = selectRecentPosts(posts, category, limit);
+  container.replaceChildren();
+  if (!list.length) {
+    const empty = document.createElement("p");
+    empty.className = "blog-empty";
+    empty.textContent = category === "life" ? "暂时还没有文章，等新的故事。" : "No posts yet.";
+    container.append(empty);
+    return;
+  }
+  const readLabel = category === "life" ? "阅读全文 →" : "READ POST →";
+  list.forEach(post => {
+    const card = document.createElement("a");
+    card.className = "blog-card" + (post.ghost ? " is-ghost" : "");
+    card.href = "post.html?slug=" + encodeURIComponent(post.slug);
+
+    const thumb = document.createElement("div");
+    thumb.className = "blog-thumb";
+    const img = document.createElement("img");
+    img.src = post.banner;
+    img.alt = post.bannerAlt || post.title;
+    img.loading = "lazy";
+    img.decoding = "async";
+    thumb.append(img);
+
+    const body = document.createElement("div");
+    body.className = "blog-body";
+
+    const meta = document.createElement("div");
+    meta.className = "blog-meta";
+    if (post.kicker) {
+      const kicker = document.createElement("span");
+      kicker.className = "blog-kicker";
+      kicker.textContent = post.kicker;
+      meta.append(kicker);
+    }
+    if (post.date) {
+      const time = document.createElement("time");
+      time.dateTime = post.date;
+      time.textContent = post.date;
+      meta.append(time);
+    }
+    if (post.badge) {
+      const badge = document.createElement("span");
+      badge.className = "blog-badge";
+      badge.textContent = post.badge;
+      meta.append(badge);
+    }
+
+    const title = document.createElement("h3");
+    title.textContent = post.title;
+
+    const summary = document.createElement("p");
+    summary.textContent = post.summary;
+
+    const cta = document.createElement("span");
+    cta.className = "blog-read";
+    cta.textContent = readLabel;
+
+    body.append(meta, title, summary, cta);
+    card.append(thumb, body);
+    container.append(card);
+  });
+}
 if (typeof document !== "undefined") {
-  const content = window.SITE_CONTENT;
+  const content = window.SITE_CONTENT || {};
   document.querySelectorAll("[data-content]").forEach(el => { if (typeof content[el.dataset.content] === "string") el.textContent = content[el.dataset.content]; });
-  document.querySelectorAll("[data-email]").forEach(el => el.href = "mailto:" + content.email);
-  document.querySelectorAll("[data-github]").forEach(el => { if (/^https:\/\//.test(content.github)) el.href = content.github; });
+  document.querySelectorAll("[data-email]").forEach(el => { if (content.email) el.href = "mailto:" + content.email; });
+  document.querySelectorAll("[data-university-email]").forEach(el => { if (content.universityEmail) el.href = "mailto:" + content.universityEmail; });
+  document.querySelectorAll("[data-github]").forEach(el => { if (/^https:\/\//.test(content.github || "")) el.href = content.github; });
   const interests = document.getElementById("interests");
-  if (interests) content.research.forEach(item => {
+  if (interests && Array.isArray(content.research)) content.research.forEach(item => {
     const article = document.createElement("article");
     const title = document.createElement("h3"); title.textContent = item.title;
     const description = document.createElement("p"); description.textContent = item.description;
     article.append(title, description); interests.append(article);
   });
+  document.querySelectorAll("[data-blog-list]").forEach(el => {
+    renderBlogPreview(el, window.SITE_POSTS || [], el.dataset.blogList, Number(el.dataset.blogLimit) || 3);
+  });
   function updateMoon() {
     const now = new Date(), moon = moonPhase(now);
     const countdown = fullMoonCountdown(now, moon.nextFullMoon);
+    const limit = fullMoonLimit(now, moon);
+    const status = dayStatus(now, content.customHolidays);
+    const hudDate = formatHudDate(now);
     document.querySelectorAll(".moon-lit").forEach(el => el.setAttribute("d", moonPath(moon.phase)));
-    document.querySelectorAll(".moon-name").forEach(el => el.textContent = moon.name);
-    document.querySelectorAll(".moon-detail").forEach(el => el.textContent = "≈ " + Math.round(moon.illumination * 100) + "% illuminated");
-    document.querySelectorAll(".moon-countdown").forEach(el => el.textContent = countdown);
+    document.querySelectorAll(".hud-watermark").forEach(el => el.textContent = status);
+    document.querySelectorAll(".hud-md").forEach(el => el.textContent = hudDate.md);
+    document.querySelectorAll(".hud-dow").forEach(el => el.textContent = hudDate.dow);
+    document.querySelectorAll(".hud-limit-days").forEach(el => el.textContent = limit);
+    document.querySelectorAll(".p3-hud").forEach(el => el.dataset.dayStatus = status.toLowerCase());
     document.querySelectorAll(".moon-switch").forEach(el => {
-      const action = el.tagName === "A" ? " · 点击进入影时间" : "";
-      const label = moon.name + "，近似照明比例 " + Math.round(moon.illumination * 100) + "% · " + countdown + action;
+      const action = el.tagName === "A" ? (document.body.classList.contains("life") ? " · 返回白昼" : " · 点击进入影时间") : "";
+      const label = hudDate.md + " (" + hudDate.dow + ") " + status + " · " + moon.name + "，近似照明 " + Math.round(moon.illumination * 100) + "% · " + countdown + action;
       el.setAttribute("aria-label", label); el.title = label;
     });
   }
@@ -305,4 +439,4 @@ if (typeof document !== "undefined") {
   const arcana = document.getElementById("arcana-draw");
   if (arcana) startDailyArcana(arcana);
 }
-if (typeof module !== "undefined") module.exports = { moonPhase, moonPath, fullMoonCountdown, createThreeBody, stepThreeBody, MAJOR_ARCANA, REVERSED_ARCANA, localDateKey, readDailyArcana, randomArcanaIndex, randomOrientation };
+if (typeof module !== "undefined") module.exports = { moonPhase, moonPath, fullMoonCountdown, fullMoonLimit, easterSunday, isHeidelbergHoliday, dayStatus, formatHudDate, createThreeBody, stepThreeBody, MAJOR_ARCANA, REVERSED_ARCANA, localDateKey, readDailyArcana, randomArcanaIndex, randomOrientation, selectRecentPosts };

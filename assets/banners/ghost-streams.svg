@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Abstract stellar stream banner">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#091c4c"/>
+      <stop offset="100%" stop-color="#0646ed"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="520" fill="url(#bg2)"/>
+  <polygon points="0,390 1200,150 1200,520 0,520" fill="#0d2f99" opacity="0.65"/>
+  <path d="M-40,390 C280,350 560,210 1240,120" fill="none" stroke="#66e6ff" stroke-width="5" opacity="0.85"/>
+  <path d="M-40,415 C300,365 590,235 1240,155" fill="none" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="6 9" opacity="0.55"/>
+  <g fill="#ffffff">
+    <circle cx="190" cy="355" r="4"/><circle cx="340" cy="322" r="5"/>
+    <circle cx="485" cy="285" r="3.5"/><circle cx="630" cy="242" r="6" fill="#66e6ff"/>
+    <circle cx="790" cy="204" r="4"/><circle cx="950" cy="172" r="5" fill="#ffcf70"/>
+    <circle cx="1080" cy="146" r="3.5"/>
+  </g>
+  <text x="64" y="456" fill="#bce7ff" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="800" letter-spacing="6">DRAFT // STELLAR STREAMS &amp; GAIA</text>
+</svg>

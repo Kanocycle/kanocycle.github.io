@@ -1,6 +1,8 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { moonPhase, fullMoonCountdown, MAJOR_ARCANA, REVERSED_ARCANA, readDailyArcana, randomOrientation } = require("../site.js");
+const { moonPhase, fullMoonCountdown, fullMoonLimit, easterSunday, isHeidelbergHoliday, dayStatus, formatHudDate, MAJOR_ARCANA, REVERSED_ARCANA, readDailyArcana, randomOrientation, selectRecentPosts } = require("../site.js");
+const { SITE_POSTS } = require("../posts.js");
+const { protectMath, restoreMath } = require("../post.js");
 
 test("each major arcana has distinct upright and reversed prompts", () => {
   assert.equal(MAJOR_ARCANA.length, 22);
@@ -47,4 +49,53 @@ test("countdown rounds to minutes without negative or 60-minute fields", () => {
   assert.equal(fullMoonCountdown(now, new Date(90060000)), "距满月 ≈ 1天 1时 1分");
   assert.equal(fullMoonCountdown(now, new Date(1)), "距满月 ≈ 0天 0时 1分");
   assert.equal(fullMoonCountdown(now, new Date(-1)), "距满月 ≈ 0天 0时 0分");
+});
+
+test("selectRecentPosts filters by category, sorts newest first, and limits to 3", () => {
+  const academic = selectRecentPosts(SITE_POSTS, "academic", 3);
+  assert.equal(academic.length, 3);
+  assert.equal(academic[0].slug, "meingast-1");
+  assert.ok(academic.every(p => p.category === "academic"));
+  const life = selectRecentPosts(SITE_POSTS, "life", 3);
+  assert.ok(life.length >= 1 && life.every(p => p.category === "life"));
+});
+
+test("protectMath preserves inline and display LaTeX while ignoring fenced code blocks", () => {
+  const src = "Inline $a_1 + b_2$ and $$\\sum_{i=1}^n x_i$$.\n```\n$not_math$\n```";
+  const { text, blocks } = protectMath(src);
+  assert.equal(blocks.length, 2);
+  assert.ok(text.includes("$not_math$"));
+  assert.equal(restoreMath(text, blocks), src);
+});
+
+test("Heidelberg (Baden-Württemberg) holidays and weekday/weekend status work accurately", () => {
+  // 2026 Easter Sunday is April 5, 2026
+  const easter2026 = easterSunday(2026);
+  assert.equal(easter2026.getMonth(), 3);
+  assert.equal(easter2026.getDate(), 5);
+  // Fixed BW holidays: Epiphany (Jan 6), All Saints (Nov 1), Christmas (Dec 25)
+  assert.equal(dayStatus(new Date(2026, 0, 6)), "HOLIDAY");
+  assert.equal(dayStatus(new Date(2026, 10, 1)), "HOLIDAY");
+  assert.equal(dayStatus(new Date(2026, 11, 25)), "HOLIDAY");
+  // Movable BW holidays: Good Friday (Apr 3), Ascension (May 14), Corpus Christi (Jun 4)
+  assert.equal(dayStatus(new Date(2026, 3, 3)), "HOLIDAY");
+  assert.equal(dayStatus(new Date(2026, 4, 14)), "HOLIDAY");
+  assert.equal(dayStatus(new Date(2026, 5, 4)), "HOLIDAY");
+  // Normal weekend & weekday
+  assert.equal(dayStatus(new Date(2026, 11, 6)), "WEEKEND"); // Sun Dec 6, 2026
+  assert.equal(dayStatus(new Date(2026, 11, 7)), "WEEKDAY"); // Mon Dec 7, 2026
+  // Custom holiday override
+  assert.equal(dayStatus(new Date(2026, 11, 7), ["12-07"]), "HOLIDAY");
+  assert.equal(isHeidelbergHoliday(new Date(2026, 11, 7), ["2026-12-07"]), true);
+});
+
+test("formatHudDate uses M/D and Japanese weekday kanji, and fullMoonLimit handles FULL day", () => {
+  assert.deepEqual(formatHudDate(new Date(2026, 11, 6)), { md: "12/6", dow: "日" });
+  assert.deepEqual(formatHudDate(new Date(2026, 5, 19)), { md: "6/19", dow: "金" });
+  const epoch = Date.UTC(2000, 0, 6, 18, 14);
+  const cycle = 29.530588853 * 86400000;
+  const fullDate = new Date(epoch + 0.5 * cycle);
+  assert.equal(fullMoonLimit(fullDate, moonPhase(fullDate)), "FULL");
+  const newDate = new Date(epoch);
+  assert.equal(fullMoonLimit(newDate, moonPhase(newDate)), "15");
 });

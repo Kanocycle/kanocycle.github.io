@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#07170f"><title>影时间 · Kanocycle</title><link rel="stylesheet" href="styles.css"><script src="content.js" defer></script><script src="site.js" defer></script></head>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#07170f"><title>影时间 · Kanocycle</title><link rel="stylesheet" href="styles.css"><script src="content.js" defer></script><script src="posts.js" defer></script><script src="site.js" defer></script></head>
 <body class="life"><a class="skip" href="#main">跳至正文</a><div class="page">
-<header><a class="brand" href="life.html" data-content="handle">Kanocycle</a><a class="return-link" href="./">RETURN TO DAYLIGHT</a><div class="moon-switch moon-widget" role="img" aria-label="当前月相"><svg class="moon" viewBox="-1.1 -1.1 2.2 2.2" width="46" height="46" aria-hidden="true"><circle r="1" fill="#163020"/><path class="moon-lit" fill="#f3fbff"/><circle r="1" fill="none" stroke="#b7fa63" stroke-width=".035"/></svg><span class="moon-meta" aria-hidden="true"><span class="moon-name">MOON PHASE</span><span class="moon-detail">计算中</span><span class="moon-countdown">距满月计算中</span></span></div></header>
+<header><a class="brand" href="life.html" data-content="handle">Kanocycle</a><a class="return-link" href="./">RETURN TO DAYLIGHT</a><a class="p3-hud moon-switch" href="./" aria-label="返回白昼" title="返回白昼"><span class="hud-watermark" aria-hidden="true">WEEKDAY</span><span class="hud-date"><span class="hud-md">--/--</span><span class="hud-dow">-</span></span><span class="hud-limit"><span class="hud-limit-label">LIMIT</span><span class="hud-limit-days">--</span></span><svg class="moon" viewBox="-1.1 -1.1 2.2 2.2" width="44" height="44" aria-hidden="true"><circle r="1" fill="#163020"/><path class="moon-lit" fill="#ffe866"/><circle class="moon-ring" r="1" fill="none" stroke="#ffe866" stroke-width=".045"/></svg></a></header>
 <main id="main"><section class="hero">
-<div class="hero-copy"><p class="eyebrow">BETWEEN ONE DAY AND THE NEXT</p><h1>影时间<small>THE DARK HOUR</small></h1><p class="lead" data-content="lifeHeadline"></p><p class="intro" data-content="lifeIntro"></p><a class="cta" href="#personal">探索这个角落</a></div>
+<div class="hero-copy"><p class="eyebrow">BETWEEN ONE DAY AND THE NEXT</p><h1>影时间<small>THE DARK HOUR</small></h1><p class="lead" data-content="lifeHeadline"></p><p class="intro" data-content="lifeIntro"></p><a class="cta" href="#blog">探索这个角落</a></div>
 <section class="arcana-panel" aria-labelledby="arcana-heading">
 <div class="arcana-heading"><h2 id="arcana-heading">DAILY ARCANA</h2><time id="arcana-date"></time></div>
 <button class="arcana-card" id="arcana-draw" type="button" aria-label="抽取今日大阿尔卡纳" aria-describedby="arcana-status">
@@ -17,6 +17,7 @@
 </section>
 <div class="hero-bottom"><span>PERSONAL SPACE</span><span>00 : 00</span></div>
 </section>
-<section class="section" id="personal"><h2>OFF DUTY<span>日常</span></h2><div><h3 data-content="lifeTitle"></h3><p data-content="lifeBody"></p></div></section></main>
-<footer><span>© <span data-content="handle">Kanocycle</span></span><span>THE DARK HOUR</span><a class="return-link" href="./">回到白昼</a></footer>
+<section class="section band-a" id="blog"><h2>BLOG<span>影の記録</span></h2><div class="blog-list" data-blog-list="life" data-blog-limit="3"></div></section>
+<section class="section band-b" id="personal"><h2>OFF DUTY<span>日常</span></h2><div><h3 data-content="lifeTitle"></h3><p data-content="lifeBody"></p></div></section></main>
+<footer class="band-a"><span>© <span data-content="handle">Kanocycle</span></span><span>THE DARK HOUR</span><a class="return-link" href="./">回到白昼</a></footer>
 </div></body></html>

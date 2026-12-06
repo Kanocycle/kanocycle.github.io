@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="Dark Hour ACG notes placeholder banner">
+  <rect width="1200" height="520" fill="#0a2117"/>
+  <polygon points="0,0 520,0 320,520 0,520" fill="#15482a" opacity="0.65"/>
+  <g fill="none" stroke="#b7fa63" stroke-width="2" opacity="0.55">
+    <polygon points="860,80 1010,260 860,440 710,260"/>
+    <circle cx="860" cy="260" r="95"/>
+    <line x1="710" y1="260" x2="1010" y2="260"/>
+    <line x1="860" y1="80" x2="860" y2="440"/>
+  </g>
+  <text x="64" y="446" fill="#ccffa5" font-family="Segoe UI, Microsoft YaHei, sans-serif" font-size="22" font-weight="800" letter-spacing="6">DARK HOUR // OFF DUTY NOTES</text>
+</svg>
