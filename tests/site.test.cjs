@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { moonPhase, fullMoonCountdown, fullMoonLimit, easterSunday, isHeidelbergHoliday, dayStatus, formatHudDate, MAJOR_ARCANA, REVERSED_ARCANA, readDailyArcana, randomOrientation, selectRecentPosts } = require("../site.js");
+const { moonPhase, fullMoonCountdown, fullMoonLimit, easterSunday, isHeidelbergHoliday, dayStatus, formatHudDate, createNBodyCluster, stepNBodyCluster, MAJOR_ARCANA, REVERSED_ARCANA, ARCANA_ART_FILES, arcanaImageUrl, readDailyArcana, randomOrientation, selectRecentPosts } = require("../site.js");
 const { SITE_POSTS } = require("../posts.js");
 const { protectMath, restoreMath } = require("../post.js");
 
@@ -98,4 +98,20 @@ test("formatHudDate uses M/D and Japanese weekday kanji, and fullMoonLimit handl
   assert.equal(fullMoonLimit(fullDate, moonPhase(fullDate)), "FULL");
   const newDate = new Date(epoch);
   assert.equal(fullMoonLimit(newDate, moonPhase(newDate)), "15");
+});
+
+test("chaotic N-body cluster initializes cleanly and stays finite under integration", () => {
+  const bodies = createNBodyCluster(18);
+  assert.equal(bodies.length, 18);
+  for (let i = 0; i < 120; i++) stepNBodyCluster(bodies, 0.008);
+  assert.ok(bodies.every(b => Number.isFinite(b.x) && Number.isFinite(b.y) && Math.hypot(b.x, b.y) < 10));
+});
+
+test("all 22 Major Arcana map to valid public-domain 1909 RWS Wikimedia Commons URLs", () => {
+  assert.equal(ARCANA_ART_FILES.length, 22);
+  for (let i = 0; i < 22; i++) {
+    const url = arcanaImageUrl(i);
+    assert.ok(url.startsWith("https://commons.wikimedia.org/wiki/Special:FilePath/RWS_Tarot_"));
+    assert.ok(url.endsWith("?width=480"));
+  }
 });

@@ -4,28 +4,123 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Zijun Wang — astrophysics, stellar and galactic dynamics, star clusters, and star formation.">
 <meta name="theme-color" content="#0646ed">
-<title>Zijun Wang · Astrophysics</title><link rel="stylesheet" href="styles.css">
+<title>Zijun Wang · Astrophysics</title><script>try{var t=sessionStorage.getItem("kanocycle.transition.v1");if(t==="to-light")document.documentElement.dataset.transition=t;}catch(e){}</script><link rel="stylesheet" href="styles.css">
 <script src="content.js" defer></script><script src="posts.js" defer></script><script src="site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="page">
-<header><a class="brand" href="./">ZW<span>.</span></a><nav aria-label="Main navigation"><a href="#blog">BLOG</a><a href="#research">RESEARCH</a><a href="#contact">CONTACT</a><a href="#guestbook">GUESTBOOK</a></nav><a class="p3-hud moon-switch" href="life.html" aria-label="Enter the Dark Hour" title="Enter the Dark Hour"><span class="hud-watermark" aria-hidden="true">WEEKDAY</span><span class="hud-date"><span class="hud-md">--/--</span><span class="hud-dow">-</span></span><span class="hud-limit"><span class="hud-limit-label">LIMIT</span><span class="hud-limit-days">--</span></span><svg class="moon" viewBox="-1.1 -1.1 2.2 2.2" width="44" height="44" aria-hidden="true"><circle r="1" fill="#0d1e4a"/><path class="moon-lit" fill="#ffe047"/><circle class="moon-ring" r="1" fill="none" stroke="#ffe047" stroke-width=".045"/></svg></a></header>
+<header><a class="brand" href="./">ZW<span>.</span></a><nav aria-label="Main navigation"><a href="#blog">BLOG</a><a href="#contact">CONTACT</a><a href="#guestbook">GUESTBOOK</a></nav><a class="p3-hud moon-switch" href="life.html" aria-label="Enter the Dark Hour" title="Enter the Dark Hour"><span class="hud-watermark" aria-hidden="true">WEEKDAY</span><span class="hud-date"><span class="hud-md">--/--</span><span class="hud-dow">-</span></span><span class="hud-limit"><span class="hud-limit-label">LIMIT</span><span class="hud-limit-days">--</span></span><svg class="moon" viewBox="-1.1 -1.1 2.2 2.2" width="44" height="44" aria-hidden="true"><circle r="1" fill="#0d1e4a"/><path class="moon-lit" fill="#ffe047"/><circle class="moon-ring" r="1" fill="none" stroke="#ffe047" stroke-width=".045"/></svg></a></header>
 <main id="main">
 <section class="hero">
-<div class="hero-copy"><p class="eyebrow" data-content="eyebrow">ASTROPHYSICS / HEIDELBERG</p>
-<h1><span data-content="name">Zijun Wang</span><small lang="zh-CN" data-content="chineseName">汪子骏</small></h1>
-<p class="lead" data-content="headline">Exploring the dynamics of stars and stellar systems.</p>
-<p class="intro" data-content="intro"></p><a class="cta" data-email href="mailto:zijunwang.astro@gmail.com">GET IN TOUCH</a></div>
-<div class="hero-art simulation-art"><div class="simulation"><canvas id="few-body" role="img" aria-label="Numerically integrated equal-mass three-body figure-eight orbit, with trails">Three equal-mass stars moving under mutual Newtonian gravity.</canvas><div class="simulation-toolbar"><span>THREE-BODY / FIGURE EIGHT</span><button id="simulation-toggle" type="button" aria-pressed="false">PAUSE</button></div></div><div class="art-type" aria-hidden="true">STELLAR<br>DYNAMICS</div><div class="art-caption">GRAVITY / MOTION / EVOLUTION</div></div>
-<div class="hero-bottom"><span>ACADEMIC PROFILE</span><span>THE WORLD IN MOTION.</span></div>
+<svg class="hero-shards" viewBox="0 0 1440 760" preserveAspectRatio="none" aria-hidden="true">
+  <polygon class="hs-1" points="0,0 440,0 190,760 0,760"/>
+  <polygon class="hs-2" points="640,0 1440,0 1440,560 410,760"/>
+  <polygon class="hs-3" points="920,0 1440,0 1440,340 760,250"/>
+  <polygon class="hs-4" points="500,520 1440,260 1440,760 280,760"/>
+  <polygon class="hs-5" points="210,80 560,20 430,290 120,220"/>
+  <polygon class="hs-6" points="1040,420 1390,340 1280,620 960,560"/>
+  <polygon class="hs-accent-a" points="670,130 745,98 708,175"/>
+  <polygon class="hs-accent-b" points="495,585 570,545 538,615"/>
+  <polygon class="hs-accent-c" points="1220,90 1295,62 1268,125"/>
+</svg>
+<canvas id="few-body" class="hero-nbody" role="img" aria-label="Chaotic gravitational N-body star cluster simulation in the background">Stars orbiting chaotically under mutual softened Newtonian gravity.</canvas>
+<div class="hero-rail" aria-hidden="true">01 MAIN</div>
+<div class="hero-grid">
+  <div class="hero-copy">
+    <p class="eyebrow" data-content="eyebrow">ASTROPHYSICS / HEIDELBERG</p>
+    <h1><span data-content="name">Zijun Wang</span><small lang="zh-CN" data-content="chineseName">汪子骏</small></h1>
+    <p class="lead" data-content="headline">Exploring the dynamics of stars and stellar systems.</p>
+    <p class="intro" data-content="intro"></p>
+    <a class="cta" data-email href="mailto:zijunwang.astro@gmail.com">GET IN TOUCH</a>
+  </div>
+  <aside class="hero-research" id="research" aria-labelledby="hero-research-title">
+    <p class="hero-research-kicker" id="hero-research-title">RESEARCH INTERESTS <span>探究</span></p>
+    <div class="hero-interests" id="interests"></div>
+  </aside>
+</div>
+<div class="hero-bottom">
+  <span>ACADEMIC PROFILE</span>
+  <button id="simulation-toggle" class="hero-sim-toggle" type="button" aria-pressed="false">N-BODY // PAUSE</button>
+  <span>THE WORLD IN MOTION.</span>
+</div>
 </section>
-<section class="section band-a" id="blog"><h2>BLOG<span>記録</span></h2><div class="blog-list" data-blog-list="academic" data-blog-limit="3"></div></section>
-<section class="section band-b" id="research"><h2>RESEARCH<span>探究</span></h2><div class="interests" id="interests"></div></section>
-<section class="section band-a" id="contact"><h2>CONTACT<span>繋がる</span></h2><div class="contact-list"><p>For research conversations and academic enquiries.</p><div class="contact-emails"><p class="email-item"><span class="email-label">PRIMARY</span><a class="email" data-email data-content="email" href="mailto:zijunwang.astro@gmail.com"></a></p><p class="email-item"><span class="email-label">UNIVERSITY</span><a class="email email-secondary" data-university-email data-content="universityEmail" href="mailto:zijun.wang@stud.uni-heidelberg.de"></a></p></div><p class="github"><a data-github href="https://github.com/Kanocycle">GitHub / <span data-content="handle"></span></a></p></div></section>
-<section class="section band-b" id="guestbook"><h2>GUESTBOOK<span>留言</span></h2><div class="giscus-wrap"><p class="guestbook-note">Leave a note via GitHub Discussions.</p><div class="giscus"></div><noscript><p>Enable JavaScript to load comments, or visit <a href="https://github.com/Kanocycle/kanocycle.github.io/discussions" target="_blank" rel="noopener">GitHub Discussions</a>.</p></noscript></div></section>
+
+<div class="content-deck">
+<section class="section band-a section-blog" id="blog">
+<svg class="section-shards" viewBox="0 0 1440 720" preserveAspectRatio="none" aria-hidden="true">
+  <polygon class="ss-1" points="0,0 410,0 240,410 0,310"/>
+  <polygon class="ss-2" points="1040,0 1440,0 1440,480 860,260"/>
+  <polygon class="ss-3" points="1140,360 1440,210 1440,720 820,720"/>
+  <polygon class="ss-4" points="0,490 360,620 210,720 0,720"/>
+  <polygon class="ss-accent-a" points="940,95 1015,62 982,132"/>
+  <polygon class="ss-accent-b" points="130,540 198,510 170,575"/>
+</svg>
+<div class="section-rail" aria-hidden="true">02 BLOG</div>
+<div class="p3-title-wrap">
+  <h2 class="p3-title p3-title-blog" data-word="BLOG">
+    <span class="p3-accent" aria-hidden="true"></span>
+    <span class="p3-slash" aria-hidden="true"></span>
+    <span class="p3-word">BLOG</span>
+    <span class="p3-sub">記録</span>
+  </h2>
+</div>
+<div class="blog-list" data-blog-list="academic" data-blog-limit="3"></div>
+</section>
+
+<section class="section band-b section-contact" id="contact">
+<svg class="section-shards" viewBox="0 0 1440 460" preserveAspectRatio="none" aria-hidden="true">
+  <polygon class="ss-1" points="0,0 340,0 170,460 0,460"/>
+  <polygon class="ss-2" points="980,0 1440,0 1440,460 790,460"/>
+  <polygon class="ss-3" points="1160,0 1440,0 1440,260 1020,170"/>
+  <polygon class="ss-accent-a" points="860,82 930,55 902,118"/>
+  <polygon class="ss-accent-b" points="290,340 355,315 328,378"/>
+</svg>
+<div class="section-rail" aria-hidden="true">03 CONTACT</div>
+<div class="contact-card">
+  <p class="contact-kicker">DIRECT CHANNEL // HEIDELBERG</p>
+  <p class="contact-lead">For research conversations and academic enquiries.</p>
+  <div class="contact-emails">
+    <p class="email-item"><span class="email-label">PRIMARY</span><a class="email" data-email data-content="email" href="mailto:zijunwang.astro@gmail.com"></a></p>
+    <p class="email-item"><span class="email-label">UNIVERSITY</span><a class="email email-secondary" data-university-email data-content="universityEmail" href="mailto:zijun.wang@stud.uni-heidelberg.de"></a></p>
+  </div>
+  <p class="github"><a data-github href="https://github.com/Kanocycle">GitHub / <span data-content="handle"></span></a></p>
+</div>
+<div class="p3-title-wrap">
+  <h2 class="p3-title p3-title-contact" data-word="CONTACT">
+    <span class="p3-accent" aria-hidden="true"></span>
+    <span class="p3-slash" aria-hidden="true"></span>
+    <span class="p3-word">CONTACT</span>
+    <span class="p3-sub">繋がる</span>
+  </h2>
+</div>
+</section>
+
+<section class="section band-a section-guestbook" id="guestbook">
+<svg class="section-shards" viewBox="0 0 1440 560" preserveAspectRatio="none" aria-hidden="true">
+  <polygon class="ss-2" points="0,0 520,0 260,340 0,250"/>
+  <polygon class="ss-1" points="1080,0 1440,0 1440,560 940,560"/>
+  <polygon class="ss-4" points="0,370 320,460 190,560 0,560"/>
+  <polygon class="ss-accent-b" points="1180,90 1255,58 1225,130"/>
+</svg>
+<div class="section-rail" aria-hidden="true">04 GUESTBOOK</div>
+<div class="p3-title-wrap">
+  <h2 class="p3-title p3-title-guestbook" data-word="GUESTBOOK">
+    <span class="p3-accent" aria-hidden="true"></span>
+    <span class="p3-slash" aria-hidden="true"></span>
+    <span class="p3-word">GUESTBOOK</span>
+    <span class="p3-sub">留言</span>
+  </h2>
+</div>
+<div class="giscus-wrap">
+  <p class="guestbook-note">Leave a note via GitHub Discussions.</p>
+  <div class="giscus"></div>
+  <noscript><p>Enable JavaScript to load comments, or visit <a href="https://github.com/Kanocycle/kanocycle.github.io/discussions" target="_blank" rel="noopener">GitHub Discussions</a>.</p></noscript>
+</div>
+</section>
+<footer class="band-footer"><span>© <span data-content="name">Zijun Wang</span></span><span data-content="location"></span></footer>
+</div>
 </main>
-<footer class="band-a"><span>© <span data-content="name">Zijun Wang</span></span><span data-content="location"></span></footer>
 </div>
 <script src="https://giscus.app/client.js"
         data-repo="Kanocycle/kanocycle.github.io"

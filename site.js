@@ -115,45 +115,117 @@ function stepThreeBody(bodies, dt = .002) {
     b.vy += .5 * (before[i].y + after[i].y) * dt;
   });
 }
-function startThreeBody(canvas, button) {
+function createNBodyCluster(count = 24) {
+  // Deterministic chaotic initial seed spread widely across the full hero viewport.
+  const bodies = [];
+  for (let i = 0; i < count; i++) {
+    const angle = i * 2.399963229728653; // golden angle
+    const radius = 0.25 + 1.35 * Math.sqrt((i + 0.5) / count);
+    const speed = 0.58 / Math.sqrt(radius + 0.35) * (0.7 + 0.55 * ((i * 7) % 11) / 10);
+    const tangent = angle + Math.PI / 2 + (i % 3 === 0 ? 0.38 : -0.24);
+    const mass = i < 4 ? 2.1 + i * 0.3 : 0.45 + ((i * 13) % 9) * 0.12;
+    bodies.push({
+      x: Math.cos(angle) * radius * 1.48,
+      y: Math.sin(angle) * radius * 0.82,
+      vx: Math.cos(tangent) * speed * 1.15,
+      vy: Math.sin(tangent) * speed * 0.85,
+      mass
+    });
+  }
+  // Remove net centre-of-mass drift.
+  let totalM = 0, mx = 0, my = 0, mvx = 0, mvy = 0;
+  bodies.forEach(b => { totalM += b.mass; mx += b.mass * b.x; my += b.mass * b.y; mvx += b.mass * b.vx; mvy += b.mass * b.vy; });
+  bodies.forEach(b => { b.x -= mx / totalM; b.y -= my / totalM; b.vx -= mvx / totalM; b.vy -= mvy / totalM; });
+  return bodies;
+}
+function nBodyAccelerations(bodies, eps2 = 0.036) {
+  const G = 0.14;
+  const a = bodies.map(() => ({ x: 0, y: 0 }));
+  for (let i = 0; i < bodies.length; i++) {
+    // Soft anisotropic confining potential lets stars roam across the full wide hero canvas.
+    const nx = bodies[i].x / 2.25;
+    const ny = bodies[i].y / 1.2;
+    const r2c = nx * nx + ny * ny;
+    const confine = 0.075 + 0.14 * Math.max(0, r2c - 0.85);
+    a[i].x -= confine * nx;
+    a[i].y -= confine * ny;
+    for (let j = i + 1; j < bodies.length; j++) {
+      const dx = bodies[j].x - bodies[i].x, dy = bodies[j].y - bodies[i].y;
+      const d2 = dx * dx + dy * dy + eps2;
+      const invD3 = G / (d2 * Math.sqrt(d2));
+      a[i].x += bodies[j].mass * dx * invD3; a[i].y += bodies[j].mass * dy * invD3;
+      a[j].x -= bodies[i].mass * dx * invD3; a[j].y -= bodies[i].mass * dy * invD3;
+    }
+  }
+  return a;
+}
+function stepNBodyCluster(bodies, dt = 0.008) {
+  const before = nBodyAccelerations(bodies);
+  bodies.forEach((b, i) => {
+    b.x += b.vx * dt + 0.5 * before[i].x * dt * dt;
+    b.y += b.vy * dt + 0.5 * before[i].y * dt * dt;
+  });
+  const after = nBodyAccelerations(bodies);
+  bodies.forEach((b, i) => {
+    b.vx += 0.5 * (before[i].x + after[i].x) * dt;
+    b.vy += 0.5 * (before[i].y + after[i].y) * dt;
+  });
+}
+function startNBodyBackground(canvas, button) {
   const ctx = canvas.getContext("2d");
-  if (!ctx) { button.hidden = true; return; }
-  const bodies = createThreeBody(), trails = bodies.map(() => []);
-  const colors = ["#ffffff", "#65ebff", "#ffcf70"];
+  if (!ctx) { if (button) button.hidden = true; return; }
+  const bodies = createNBodyCluster(24);
+  const trails = bodies.map(() => []);
+  const palette = ["#ffffff", "#66e6ff", "#ffe047", "#9cecff", "#b7e4ff"];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let paused = reducedMotion.matches, visible = true, frame = 0, previous = null, accumulator = 0;
   let width = 0, height = 0;
+  // Pre-warm a few steps so trails are already sweeping across the full hero on first paint.
+  for (let w = 0; w < 44; w++) {
+    stepNBodyCluster(bodies, 0.012);
+    bodies.forEach((b, i) => trails[i].push({ x: b.x, y: b.y }));
+  }
   function draw() {
     ctx.clearRect(0, 0, width, height);
-    const scale = Math.min(width / 2.8, height / 1.65);
-    const point = b => [width / 2 + b.x * scale, height / 2 - b.y * scale];
-    ctx.lineWidth = 1.5;
+    const scaleX = width / 4.4;
+    const scaleY = height / 2.35;
+    const point = b => [width * 0.5 + b.x * scaleX, height * 0.5 - b.y * scaleY];
     bodies.forEach((b, i) => {
+      const color = i < 4 ? (i % 2 === 0 ? "#ffe047" : "#66e6ff") : palette[i % palette.length];
       const trail = trails[i];
-      // Short segments fade toward the tail without painting the background.
+      ctx.lineWidth = i < 4 ? 1.7 : 1.15;
       for (let j = 1; j < trail.length; j++) {
-        ctx.globalAlpha = .65 * j / trail.length;
-        ctx.strokeStyle = colors[i]; ctx.beginPath();
-        ctx.moveTo(...point(trail[j - 1])); ctx.lineTo(...point(trail[j])); ctx.stroke();
+        ctx.globalAlpha = (i < 4 ? 0.52 : 0.34) * j / trail.length;
+        ctx.strokeStyle = color;
+        ctx.beginPath();
+        ctx.moveTo(...point(trail[j - 1]));
+        ctx.lineTo(...point(trail[j]));
+        ctx.stroke();
       }
-      ctx.globalAlpha = 1;
+      ctx.globalAlpha = i < 4 ? 0.95 : 0.78;
       const [x, y] = point(b);
-      const glow = ctx.createRadialGradient(x, y, 0, x, y, 18);
-      glow.addColorStop(0, colors[i]); glow.addColorStop(1, colors[i] + "00");
-      ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(x, y, 18, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = colors[i]; ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = "#ffffff"; ctx.beginPath(); ctx.arc(x, y, 1.8, 0, Math.PI * 2); ctx.fill();
+      const glowR = i < 4 ? 18 : 9;
+      const glow = ctx.createRadialGradient(x, y, 0, x, y, glowR);
+      glow.addColorStop(0, color);
+      glow.addColorStop(1, color + "00");
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(x, y, glowR, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath(); ctx.arc(x, y, i < 4 ? 3.1 : 1.9, 0, Math.PI * 2); ctx.fill();
     });
+    ctx.globalAlpha = 1;
   }
   function tick(now) {
     frame = 0;
-    // Drop suspended wall time. Physics always uses the same fixed timestep.
-    if (previous !== null) accumulator += Math.min((now - previous) / 1000, .05) * .65;
+    if (previous !== null) accumulator += Math.min((now - previous) / 1000, 0.05) * 0.85;
     previous = now;
-    while (accumulator >= .002) {
-      stepThreeBody(bodies);
-      bodies.forEach((b, i) => { trails[i].push({ x: b.x, y: b.y }); if (trails[i].length > 360) trails[i].shift(); });
-      accumulator -= .002;
+    while (accumulator >= 0.008) {
+      stepNBodyCluster(bodies, 0.008);
+      bodies.forEach((b, i) => {
+        trails[i].push({ x: b.x, y: b.y });
+        if (trails[i].length > 140) trails[i].shift();
+      });
+      accumulator -= 0.008;
     }
     draw(); schedule();
   }
@@ -163,12 +235,14 @@ function startThreeBody(canvas, button) {
   function refresh() {
     if (frame) cancelAnimationFrame(frame);
     frame = 0; previous = null; accumulator = 0;
-    button.textContent = paused ? "PLAY" : "PAUSE";
-    button.setAttribute("aria-pressed", String(paused));
-    button.setAttribute("aria-label", paused ? "Play three-body simulation" : "Pause three-body simulation");
+    if (button) {
+      button.textContent = paused ? "N-BODY // PLAY" : "N-BODY // PAUSE";
+      button.setAttribute("aria-pressed", String(paused));
+      button.setAttribute("aria-label", paused ? "Play chaotic N-body simulation" : "Pause chaotic N-body simulation");
+    }
     schedule();
   }
-  button.addEventListener("click", () => { paused = !paused; refresh(); });
+  if (button) button.addEventListener("click", () => { paused = !paused; refresh(); });
   reducedMotion.addEventListener("change", () => { paused = reducedMotion.matches; refresh(); });
   document.addEventListener("visibilitychange", refresh);
   new IntersectionObserver(entries => { visible = entries[0].isIntersecting; refresh(); }).observe(canvas);
@@ -206,6 +280,35 @@ const MAJOR_ARCANA = [
   ["XX", "审判", "JUDGEMENT", "回顾 · 回应", "回看最近学到的东西。带着新的理解，回应一个搁置的念头。"],
   ["XXI", "世界", "THE WORLD", "完成 · 整合", "为一件小事画上句号，认可走过的路，再从容迎接下一段。"]
 ];
+// Public-domain 1909 Rider–Waite–Smith Tarot scans on Wikimedia Commons (Pamela Colman Smith).
+const ARCANA_ART_FILES = [
+  "RWS_Tarot_00_Fool.jpg",
+  "RWS_Tarot_01_Magician.jpg",
+  "RWS_Tarot_02_High_Priestess.jpg",
+  "RWS_Tarot_03_Empress.jpg",
+  "RWS_Tarot_04_Emperor.jpg",
+  "RWS_Tarot_05_Hierophant.jpg",
+  "RWS_Tarot_06_Lovers.jpg",
+  "RWS_Tarot_07_Chariot.jpg",
+  "RWS_Tarot_08_Strength.jpg",
+  "RWS_Tarot_09_Hermit.jpg",
+  "RWS_Tarot_10_Wheel_of_Fortune.jpg",
+  "RWS_Tarot_11_Justice.jpg",
+  "RWS_Tarot_12_Hanged_Man.jpg",
+  "RWS_Tarot_13_Death.jpg",
+  "RWS_Tarot_14_Temperance.jpg",
+  "RWS_Tarot_15_Devil.jpg",
+  "RWS_Tarot_16_Tower.jpg",
+  "RWS_Tarot_17_Star.jpg",
+  "RWS_Tarot_18_Moon.jpg",
+  "RWS_Tarot_19_Sun.jpg",
+  "RWS_Tarot_20_Judgement.jpg",
+  "RWS_Tarot_21_World.jpg"
+];
+function arcanaImageUrl(index) {
+  const file = ARCANA_ART_FILES[index];
+  return file ? "https://commons.wikimedia.org/wiki/Special:FilePath/" + file + "?width=480" : "";
+}
 const ARCANA_KEY = "kanocycle.daily-arcana.v1";
 // Same order as MAJOR_ARCANA: [keywords, original reflection prompt].
 const REVERSED_ARCANA = [
@@ -276,6 +379,16 @@ function startDailyArcana(button) {
     document.getElementById("arcana-number").textContent = roman + " / MAJOR ARCANA";
     document.getElementById("arcana-name").textContent = name;
     document.getElementById("arcana-english").textContent = english;
+    const cardFront = button.querySelector(".card-front");
+    const artImg = document.getElementById("arcana-img");
+    if (artImg && cardFront) {
+      const url = arcanaImageUrl(record.index);
+      cardFront.classList.remove("has-art");
+      artImg.onload = () => cardFront.classList.add("has-art");
+      artImg.onerror = () => cardFront.classList.remove("has-art");
+      artImg.src = url;
+      artImg.alt = english + " — 1909 Rider-Waite-Smith Tarot (Public Domain)";
+    }
     // Each card has its own abstract radial sigil.
     const rays = 3 + record.index % 8;
     const points = [];
@@ -397,6 +510,112 @@ function renderBlogPreview(container, posts, category, limit = 3) {
     container.append(card);
   });
 }
+const TRANSITION_KEY = "kanocycle.transition.v1";
+function transitionDirectionForLink(link, isLifePage) {
+  const rawHref = link.getAttribute("href") || "";
+  if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("http")) return null;
+  const target = new URL(rawHref, window.location.href);
+  if (target.origin !== window.location.origin) return null;
+  const goesToLife = /\/life\.html$/i.test(target.pathname);
+  const goesToDaylight = /\/(index\.html)?$/i.test(target.pathname);
+  if (!isLifePage && goesToLife) return { mode: "to-dark", url: target.href };
+  if (isLifePage && goesToDaylight) return { mode: "to-light", url: target.href };
+  return null;
+}
+function createTransitionOverlay(mode) {
+  const overlay = document.createElement("div");
+  overlay.className = "p3-transition is-" + mode;
+  overlay.setAttribute("aria-hidden", "true");
+  if (mode === "to-dark") {
+    let ticks = "";
+    for (let i = 0; i < 12; i++) {
+      const major = i % 3 === 0;
+      ticks += '<line x1="100" y1="' + (major ? 16 : 20) + '" x2="100" y2="' + (major ? 30 : 27) + '" stroke="currentColor" stroke-width="' + (major ? 3 : 1.5) + '" transform="rotate(' + (i * 30) + ' 100 100)"/>';
+    }
+    overlay.innerHTML =
+      '<div class="p3-t-shard p3-t-s1"></div>' +
+      '<div class="p3-t-shard p3-t-s2"></div>' +
+      '<div class="p3-t-shard p3-t-s3"></div>' +
+      '<div class="p3-t-center p3-t-clock-wrap">' +
+        '<div class="p3-clock">' +
+          '<svg viewBox="0 0 200 200" width="186" height="186" aria-hidden="true">' +
+            '<circle class="p3-clock-pulse" cx="100" cy="100" r="86" fill="none" stroke="#b7fa63" stroke-width="2"/>' +
+            '<circle cx="100" cy="100" r="88" fill="#04110a" stroke="#b7fa63" stroke-width="3"/>' +
+            '<circle cx="100" cy="100" r="78" fill="none" stroke="rgba(183,250,99,0.35)" stroke-width="1"/>' +
+            ticks +
+            '<text x="100" y="47" text-anchor="middle" fill="#ffe866" font-size="16" font-weight="900" font-family="Georgia,serif">XII</text>' +
+            '<text x="160" y="106" text-anchor="middle" fill="#b7fa63" font-size="13" font-weight="800" font-family="Georgia,serif">III</text>' +
+            '<text x="100" y="166" text-anchor="middle" fill="#b7fa63" font-size="13" font-weight="800" font-family="Georgia,serif">VI</text>' +
+            '<text x="40" y="106" text-anchor="middle" fill="#b7fa63" font-size="13" font-weight="800" font-family="Georgia,serif">IX</text>' +
+            '<g class="p3-hand-hour"><line x1="100" y1="104" x2="100" y2="54" stroke="#e8ffda" stroke-width="5" stroke-linecap="round"/></g>' +
+            '<g class="p3-hand-min"><line x1="100" y1="106" x2="100" y2="30" stroke="#ffe866" stroke-width="3.5" stroke-linecap="round"/></g>' +
+            '<circle cx="100" cy="100" r="5.5" fill="#ffe866"/>' +
+          '</svg>' +
+        '</div>' +
+        '<span class="p3-t-time">00 : 00</span>' +
+        '<span class="p3-t-label">THE DARK HOUR</span>' +
+      '</div>';
+    return overlay;
+  }
+  overlay.innerHTML =
+    '<div class="p3-t-shard p3-t-s1"></div>' +
+    '<div class="p3-t-shard p3-t-s2"></div>' +
+    '<div class="p3-t-shard p3-t-s3"></div>' +
+    '<div class="p3-t-center"><span class="p3-t-time">DAYLIGHT</span><span class="p3-t-label">RETURN TO DAYLIGHT</span></div>';
+  return overlay;
+}
+function startPageTransition() {
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isLifePage = document.body.classList.contains("life");
+  let pending = null;
+  try {
+    pending = sessionStorage.getItem(TRANSITION_KEY);
+    if (pending) sessionStorage.removeItem(TRANSITION_KEY);
+  } catch { /* Storage unavailable. */ }
+  delete document.documentElement.dataset.transition;
+
+  // Reveal animation on destination page.
+  if (!reducedMotion && ((pending === "to-dark" && isLifePage) || (pending === "to-light" && !isLifePage))) {
+    const overlay = createTransitionOverlay(pending);
+    overlay.classList.add("is-covered");
+    document.body.append(overlay);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        overlay.classList.add("is-revealing");
+      });
+    });
+    setTimeout(() => overlay.remove(), 560);
+  }
+
+  // Clean up only if restored from bfcache (browser Back/Forward).
+  window.addEventListener("pageshow", event => {
+    if (!event.persisted) return;
+    navigating = false;
+    delete document.documentElement.dataset.transition;
+    document.querySelectorAll(".p3-transition").forEach(el => el.remove());
+  });
+
+  if (reducedMotion) return;
+
+  let navigating = false;
+  document.addEventListener("click", event => {
+    if (navigating || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest("a[href]");
+    if (!link || (link.target && link.target !== "_self")) return;
+    const transition = transitionDirectionForLink(link, isLifePage);
+    if (!transition) return;
+
+    event.preventDefault();
+    navigating = true;
+    try { sessionStorage.setItem(TRANSITION_KEY, transition.mode); } catch { /* Ignore. */ }
+
+    const overlay = createTransitionOverlay(transition.mode);
+    document.body.append(overlay);
+    requestAnimationFrame(() => overlay.classList.add("is-entering"));
+    const duration = transition.mode === "to-dark" ? 900 : 560;
+    setTimeout(() => { window.location.href = transition.url; }, duration);
+  });
+}
 if (typeof document !== "undefined") {
   const content = window.SITE_CONTENT || {};
   document.querySelectorAll("[data-content]").forEach(el => { if (typeof content[el.dataset.content] === "string") el.textContent = content[el.dataset.content]; });
@@ -435,8 +654,9 @@ if (typeof document !== "undefined") {
   setInterval(updateMoon, 60000);
   document.addEventListener("visibilitychange", () => { if (!document.hidden) updateMoon(); });
   const canvas = document.getElementById("few-body");
-  if (canvas) startThreeBody(canvas, document.getElementById("simulation-toggle"));
+  if (canvas) startNBodyBackground(canvas, document.getElementById("simulation-toggle"));
   const arcana = document.getElementById("arcana-draw");
   if (arcana) startDailyArcana(arcana);
+  startPageTransition();
 }
-if (typeof module !== "undefined") module.exports = { moonPhase, moonPath, fullMoonCountdown, fullMoonLimit, easterSunday, isHeidelbergHoliday, dayStatus, formatHudDate, createThreeBody, stepThreeBody, MAJOR_ARCANA, REVERSED_ARCANA, localDateKey, readDailyArcana, randomArcanaIndex, randomOrientation, selectRecentPosts };
+if (typeof module !== "undefined") module.exports = { moonPhase, moonPath, fullMoonCountdown, fullMoonLimit, easterSunday, isHeidelbergHoliday, dayStatus, formatHudDate, createThreeBody, stepThreeBody, createNBodyCluster, stepNBodyCluster, MAJOR_ARCANA, REVERSED_ARCANA, ARCANA_ART_FILES, arcanaImageUrl, localDateKey, readDailyArcana, randomArcanaIndex, randomOrientation, selectRecentPosts };

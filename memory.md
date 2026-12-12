@@ -11,6 +11,13 @@
 - **右上角 P3R 日历 + 月相 HUD（`.p3-hud`）**：
   - 底层大字水印自动检测显示 `WEEKDAY` / `WEEKEND` / `HOLIDAY`（内置德国海德堡/巴登-符腾堡州全部 12 个固定与复活节系移动法定节假日算法，并支持在 `content.js` 的 `customHolidays` 中手动追加）。
   - 前景左侧显示 `M/D` 日期 + 日文星期汉字（`日 月 火 水 木 金 土`），不显示具体时分；右侧显示 `LIMIT` + 距离下次满月的黄色天数（满月当天显示 `FULL`）+ 黄色实时月相 SVG，完整月相名与精确倒计时保留在悬停提示中；白昼页与影时间页点击 HUD 可双向切换。
+- **P3R 视觉重构要点**：
+  - **Hero 双栏 + 全屏混沌 N-Body 背景**：Hero 右侧为 P3R 菜单斜切黑体风格的 **RESEARCH INTERESTS**，背景层铺设覆盖整个 Hero 画面的 24 体软化引力混沌 N-Body 模拟（`createNBodyCluster` / `startNBodyBackground`），底部保留低调的 `N-BODY // PAUSE` 开关。
+  - **全宽桌面比例与统一左侧章节竖排编号**：桌面端采用 `font-size: clamp(16px, 1.12vw, 21px)` 与 `1560px` 宽容器（`3.5%` 边距），在 100% 缩放下即具备饱满的 150% 级视觉张力；全站左侧边缘统一使用竖排裁切大字编号（白昼页 `01 MAIN` → `02 BLOG` → `03 CONTACT` → `04 GUESTBOOK`，影时间 `00 DARK` → `01 LOGS` → `02 OFF DUTY`）。
+  - **全屏固定首屏 + 上滑覆盖吸附（`.content-deck`）**：桌面端 `01 MAIN` 与 `00 DARK` 占满 `100svh` 并通过 `position: sticky` 固定在视口底层；向下滚动时，由斜切折线顶边引导的 `.content-deck`（`02 BLOG` 起）向上覆盖并吸附（`scroll-snap-type: y proximity`）顶掉首屏，顶部 Header 吸顶保持导航与 HUD 可用。
+  - **P3R 本体斜切模块标题（`.p3-title`）**：采用不规则双层锐角多边形衬底（`.p3-slash` + `.p3-accent`）叠加超粗斜体双色破框文字与日文角标，各板块旋转角度与撞色各自变化。
+  - **白昼 ↔ 影时间切屏过场动画（`.p3-transition`）**：白昼 → 影时间时触发三层刀片合拢 + **P3R 午夜罗马数字时钟（指针从 11:57 走至 12:00 敲响并触发冲击波 + `00 : 00 / THE DARK HOUR`）**，进入 `life.html` 后划开揭示页面；影时间 → 白昼采用电光蓝斜切过场。
+  - **影时间每日大阿尔卡纳牌面**：接入 **1909 年 Rider–Waite–Smith（Pamela Colman Smith）公版无版权塔罗插画**（Wikimedia Commons `Special:FilePath/RWS_Tarot_*.jpg`，离线自动回退至几何 SVG），逆位时整张牌面倒转。
 - **联系方式**：主工作邮箱为 `zijunwang.astro@gmail.com`（Hero CTA 与 Contact 首选），学校邮箱 `zijun.wang@stud.uni-heidelberg.de` 作为次要展示（需 VPN 登录，回复较慢）。
 - **站主当前反馈**：
   - 此前由 Codex 重构过一版，目前整体“AI 味较重”，内容创作尚未深度介入。
@@ -56,5 +63,6 @@
 
 ## 6. 协作约定
 - 修改 `site.js` 或核心逻辑后运行 `node --test` 确保测试通过。
+- 凡涉及页面比例、排版构图或人物抠图边缘改动时，先用真实浏览器按 100% 桌面分辨率截图自检后再交付。
 - 在引入第三方库或构建流程前先与站主确认，默认保持 GitHub Pages 开箱即用。
 - 重大设计改动或架构决策更新后同步维护本 `memory.md`。
